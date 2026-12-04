@@ -9,6 +9,7 @@ cd "$BASE_DIR"
 
 DRY_RUN=false
 WITH_WINE=false
+WITH_THIRDPARTY=false
 WITH_GNOME=true
 SET_ZSH=false
 
@@ -18,6 +19,8 @@ Uso: ./install.sh [opcoes]
 
   --dry-run, -n   Mostra o que seria feito, sem alterar nada
   --wine          Instala Wine (ativa a arquitetura i386)
+  --terceiros     Adiciona repositorios oficiais e instala Chrome, VS Code,
+                  Spotify, Claude Desktop e Docker
   --sem-gnome     Nao aplica configuracoes do GNOME
   --zsh-padrao    Troca o shell padrao para zsh (pede sua senha)
   --help, -h      Mostra esta ajuda
@@ -28,6 +31,7 @@ for arg in "$@"; do
     case "$arg" in
         --dry-run|-n) DRY_RUN=true ;;
         --wine) WITH_WINE=true ;;
+        --terceiros) WITH_THIRDPARTY=true ;;
         --sem-gnome) WITH_GNOME=false ;;
         --zsh-padrao) SET_ZSH=true ;;
         -h|--help) usage; exit 0 ;;
@@ -201,6 +205,152 @@ else
     info "Wine ignorado (use --wine para instalar)."
 fi
 
+# ---------- repositorios de terceiros (opcional) ----------
+repo_present() {
+    grep -rqs -- "$1" /etc/apt/sources.list /etc/apt/sources.list.d/ 2>/dev/null
+}
+
+write_root_file() {
+    local dest="$1" content="$2"
+    if $DRY_RUN; then
+        echo "  [teste] gravar $dest com:"
+        echo "$content" | sed 's/^/          /'
+    else
+        printf '%s\n' "$content" | sudo tee "$dest" >/dev/null
+    fi
+}
+
+# fetch_key URL DESTINO MODO [IMPRESSAO_DIGITAL_ESPERADA]
+#   MODO: dearmor (converte para .gpg binario) ou asc (guarda como veio)
+fetch_key() {
+    local url="$1" dest="$2" mode="$3" expected="${4:-}" tmp fpr
+    if $DRY_RUN; then
+        echo "  [teste] baixar chave $url -> $dest ($mode)"
+        return 0
+    fi
+    tmp="$(mktemp)"
+    if ! curl -fsSL --max-time 30 "$url" -o "$tmp" || [ ! -s "$tmp" ]; then
+        err "Nao consegui baixar a chave: $url"
+        rm -f "$tmp"
+        return 1
+    fi
+    fpr="$(gpg --show-keys --with-colons "$tmp" 2>/dev/null | awk -F: '/^fpr:/ && !f {print $10; f=1}' || true)"
+    if [ -z "$fpr" ]; then
+        err "O arquivo baixado nao e uma chave valida: $url"
+        rm -f "$tmp"
+        return 1
+    fi
+    if [ -n "$expected" ] && [ "$fpr" != "$expected" ]; then
+        err "Impressao digital diferente do esperado ($fpr). Chave NAO instalada."
+        rm -f "$tmp"
+        return 1
+    fi
+    info "Chave para $dest (impressao digital: $fpr)"
+    sudo install -d -m 0755 "$(dirname "$dest")"
+    if [ "$mode" = dearmor ]; then
+        gpg --dearmor < "$tmp" | sudo tee "$dest" >/dev/null
+    else
+        sudo install -m 0644 "$tmp" "$dest"
+    fi
+    sudo chmod 0644 "$dest"
+    rm -f "$tmp"
+}
+
+setup_thirdparty_repos() {
+    local arch
+    arch="$(dpkg --print-architecture)"
+    if [ "$arch" != amd64 ]; then
+        warn "Repositorios de terceiros: so amd64 e suportado (esta maquina: $arch). Ignorando."
+        return 0
+    fi
+
+    info "Instalando ferramentas para repositorios (ca-certificates, curl, gpg)..."
+    run sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y ca-certificates curl gpg
+
+    # --- Google Chrome ---
+    if repo_present "dl.google.com/linux/chrome"; then
+        info "Repositorio do Google Chrome ja configurado."
+    elif fetch_key https://dl.google.com/linux/linux_signing_key.pub /usr/share/keyrings/google-chrome.gpg dearmor; then
+        info "Adicionando repositorio do Google Chrome..."
+        write_root_file /etc/apt/sources.list.d/google-chrome.list \
+            "deb [arch=amd64 signed-by=/usr/share/keyrings/google-chrome.gpg] https://dl.google.com/linux/chrome/deb/ stable main"
+        # Evita que o pacote do Chrome crie um segundo arquivo de repositorio.
+        write_root_file /etc/default/google-chrome \
+            "repo_add_once=false
+repo_reenable_on_distupgrade=false"
+    else
+        warn "Nao foi possivel configurar o repositorio do Chrome."
+    fi
+
+    # --- Visual Studio Code ---
+    if repo_present "packages.microsoft.com/repos/code"; then
+        info "Repositorio do VS Code ja configurado."
+    elif fetch_key https://packages.microsoft.com/keys/microsoft.asc /usr/share/keyrings/microsoft.gpg dearmor; then
+        info "Adicionando repositorio do VS Code..."
+        write_root_file /etc/apt/sources.list.d/vscode.sources \
+            "Types: deb
+URIs: https://packages.microsoft.com/repos/code
+Suites: stable
+Components: main
+Architectures: amd64,arm64,armhf
+Signed-By: /usr/share/keyrings/microsoft.gpg"
+    else
+        warn "Nao foi possivel configurar o repositorio do VS Code."
+    fi
+
+    # --- Spotify ---
+    # A chave do Spotify e trocada de tempos em tempos. Se o apt acusar
+    # NO_PUBKEY, confira o endereco atual em https://www.spotify.com/download/linux/
+    if repo_present "repository.spotify.com"; then
+        info "Repositorio do Spotify ja configurado."
+    elif fetch_key https://download.spotify.com/debian/pubkey_5384CE82BA52C83A.asc /usr/share/keyrings/spotify.gpg dearmor; then
+        info "Adicionando repositorio do Spotify..."
+        write_root_file /etc/apt/sources.list.d/spotify.list \
+            "deb [signed-by=/usr/share/keyrings/spotify.gpg] https://repository.spotify.com stable non-free"
+    else
+        warn "Nao foi possivel configurar o repositorio do Spotify."
+    fi
+
+    # --- Claude Desktop ---
+    if repo_present "downloads.claude.ai/claude-desktop"; then
+        info "Repositorio do Claude Desktop ja configurado."
+    elif fetch_key https://downloads.claude.ai/claude-desktop/key.asc /usr/share/keyrings/claude-desktop-archive-keyring.asc asc 31DDDE24DDFAB679F42D7BD2BAA929FF1A7ECACE; then
+        info "Adicionando repositorio do Claude Desktop..."
+        write_root_file /etc/apt/sources.list.d/claude-desktop.list \
+            "deb [arch=amd64,arm64 signed-by=/usr/share/keyrings/claude-desktop-archive-keyring.asc] https://downloads.claude.ai/claude-desktop/apt/stable stable main"
+    else
+        warn "Nao foi possivel configurar o repositorio do Claude Desktop."
+    fi
+
+    # --- Docker (so Debian, porque usa o nome da versao) ---
+    if [ "${ID:-}" != debian ]; then
+        warn "Docker: repositorio oficial so e configurado em Debian puro. Ignorando."
+    elif repo_present "download.docker.com/linux"; then
+        info "Repositorio do Docker ja configurado."
+    elif fetch_key https://download.docker.com/linux/debian/gpg /etc/apt/keyrings/docker.asc asc; then
+        info "Adicionando repositorio do Docker..."
+        write_root_file /etc/apt/sources.list.d/docker.sources \
+            "Types: deb
+URIs: https://download.docker.com/linux/debian
+Suites: ${VERSION_CODENAME}
+Components: stable
+Architectures: ${arch}
+Signed-By: /etc/apt/keyrings/docker.asc"
+    else
+        warn "Nao foi possivel configurar o repositorio do Docker."
+    fi
+}
+
+if $WITH_THIRDPARTY; then
+    info "Configurando repositorios de terceiros..."
+    setup_thirdparty_repos
+    info "Atualizando lista de pacotes com os novos repositorios..."
+    run sudo apt-get update
+    apt_install_list packages/apt-thirdparty.txt "apps de terceiros"
+else
+    info "Apps de terceiros ignorados (use --terceiros: Chrome, VS Code, Spotify, Claude Desktop, Docker)."
+fi
+
 # ---------- flatpak ----------
 if [ -f packages/flatpak.txt ]; then
     info "Configurando Flathub e apps Flatpak..."
@@ -304,7 +454,12 @@ fi
 # ---------- fim ----------
 echo
 info "Concluido. Log salvo em: $LOG"
-warn "Ainda NAO e feito por este script: repositorios de terceiros (packages/apt-thirdparty.txt)."
+if $WITH_THIRDPARTY; then
+    warn "Docker: para usar sem sudo, rode 'sudo usermod -aG docker \$USER' (esse grupo equivale a acesso root; decida com consciencia)."
+    warn "Docker Desktop, Obsidian e Packet Tracer nao sao instalados por este script (veja o README)."
+else
+    warn "Apps de terceiros NAO foram instalados. Rode de novo com --terceiros para incluir."
+fi
 warn "Faca logout e login para o GNOME carregar as extensoes."
 warn "Wireshark: para capturar sem root, rode 'sudo dpkg-reconfigure wireshark-common' e entre no grupo 'wireshark'."
 $DRY_RUN && warn "Isto foi um teste. Rode sem --dry-run para aplicar de verdade."
