@@ -1,0 +1,66 @@
+[/]
+folder-children=['System', 'Utilities', 'YaST', 'Pardus', '44d7a733-37b2-4942-aec7-bd06f0c72b31', 'd2d9429e-c560-46a1-a075-d89b8f35f164', 'ccd70716-f104-4c7f-a288-b080fd2224b4', '1beb808d-6c8f-4708-893d-b90e644c453e', '8c2b8baf-a598-4ac8-a937-fedb9a868b66', 'f28cc006-09a1-4363-aaef-dc56bdbf3ac0', 'fc827f04-a96d-403e-b67f-64518ab813b7', '186890c4-3b1b-464a-912e-a8bec24fd964', 'c704e8d3-d8e9-4fbe-8450-5c9c8b4b4e71', 'd11ead2c-ab49-4fee-91b0-61736a3bc069']
+
+[folders/186890c4-3b1b-464a-912e-a8bec24fd964]
+apps=['org.gnome.clocks.desktop', 'org.gnome.Weather.desktop', 'org.gnome.Contacts.desktop', 'org.gnome.Maps.desktop', 'org.gnome.Calendar.desktop', 'gnome-online-accounts-gtk.desktop']
+name='Acessórios'
+
+[folders/1beb808d-6c8f-4708-893d-b90e644c453e]
+apps=['org.gnome.Shotwell.desktop', 'vlc.desktop', 'org.gnome.Totem.desktop', 'org.gnome.Snapshot.desktop', 'org.gnome.Music.desktop', 'com.valvesoftware.Steam.desktop']
+name='Utilitários'
+translate=false
+
+[folders/44d7a733-37b2-4942-aec7-bd06f0c72b31]
+apps=['debian-uxterm.desktop', 'debian-xterm.desktop']
+name='Extensões'
+translate=false
+
+[folders/8c2b8baf-a598-4ac8-a937-fedb9a868b66]
+apps=['CiscoPacketTracerPtsa-9.0.1.desktop', 'CiscoPacketTracer-9.0.1.desktop']
+name='Educativo'
+
+[folders/Pardus]
+categories=['X-Pardus-Apps']
+name='X-Pardus-Apps.directory'
+translate=true
+
+[folders/System]
+apps=['nm-connection-editor.desktop', 'org.gnome.DejaDup.desktop', 'org.gnome.baobab.desktop', 'org.gnome.DiskUtility.desktop', 'im-config.desktop', 'org.gnome.Logs.desktop', 'org.freedesktop.MalcontentControl.desktop', 'org.gnome.tweaks.desktop', 'org.gnome.SystemMonitor.desktop', 'yelp.desktop', 'ca.desrt.dconf-editor.desktop']
+name='X-GNOME-Shell-System.directory'
+translate=true
+
+[folders/Utilities]
+apps=['org.gnome.Connections.desktop', 'org.gnome.Evince.desktop', 'org.gnome.FileRoller.desktop', 'org.gnome.font-viewer.desktop', 'org.gnome.Loupe.desktop', 'org.gnome.seahorse.Application.desktop', 'system-config-printer.desktop', 'org.gnome.Characters.desktop', 'blueman-manager.desktop']
+name='X-GNOME-Shell-Utilities.directory'
+translate=true
+
+[folders/YaST]
+categories=['X-SuSE-YaST']
+name='suse-yast.directory'
+translate=true
+
+[folders/c704e8d3-d8e9-4fbe-8450-5c9c8b4b4e71]
+apps=['io.github.realmazharhussain.GdmSettings.desktop', 'timeshift-gtk.desktop']
+name='Pasta sem nome'
+
+[folders/ccd70716-f104-4c7f-a288-b080fd2224b4]
+apps=['libreoffice-writer.desktop', 'libreoffice-calc.desktop', 'libreoffice-impress.desktop', 'libreoffice-draw.desktop', 'libreoffice-startcenter.desktop', 'simple-scan.desktop']
+name='Escritório'
+
+[folders/d11ead2c-ab49-4fee-91b0-61736a3bc069]
+apps=['org.flameshot.Flameshot.desktop', 'gufw.desktop', 'docker-desktop.desktop', 'app.zen_browser.zen.desktop']
+name='algumas coisa'
+translate=false
+
+[folders/d2d9429e-c560-46a1-a075-d89b8f35f164]
+apps=['org.gnome.Extensions.desktop', 'com.mattjakeman.ExtensionManager.desktop', 'synaptic.desktop']
+name='Acessórios'
+
+[folders/f28cc006-09a1-4363-aaef-dc56bdbf3ac0]
+apps=['md.obsidian.Obsidian.desktop', 'com.obsproject.Studio.desktop', 'com.microsoft.VSCode.desktop', 'org.gnome.Terminal.desktop']
+name='</>'
+translate=false
+
+[folders/fc827f04-a96d-403e-b67f-64518ab813b7]
+apps=['org.wireshark.Wireshark.desktop', 'org.shotcut.Shotcut.desktop']
+name='Pasta sem nome'

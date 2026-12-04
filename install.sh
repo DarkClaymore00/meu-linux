@@ -126,8 +126,10 @@ fi
 BACKUP_DIR="$HOME/.local/share/meu-linux/backup-$(date +%Y%m%d-%H%M%S)"
 if ! $DRY_RUN && $WITH_GNOME && $IS_GNOME; then
     mkdir -p "$BACKUP_DIR"
-    dconf dump /org/gnome/shell/extensions/ > "$BACKUP_DIR/extensions.dconf" 2>/dev/null || true
-    dconf dump /com/gexperts/Tilix/ > "$BACKUP_DIR/tilix.dconf" 2>/dev/null || true
+    while read -r dpath dfile; do
+        [ -n "$dpath" ] || continue
+        dconf dump "$dpath" > "$BACKUP_DIR/$dfile" 2>/dev/null || true
+    done < <(read_list config/dconf-map.txt)
     gsettings get org.gnome.shell favorite-apps > "$BACKUP_DIR/favorite-apps.txt" 2>/dev/null || true
     gsettings get org.gnome.shell enabled-extensions > "$BACKUP_DIR/enabled-extensions.txt" 2>/dev/null || true
     info "Backup das suas configuracoes atuais em: $BACKUP_DIR"
@@ -405,8 +407,10 @@ build_favorites() {
 
 if $WITH_GNOME && $IS_GNOME; then
     info "Aplicando configuracoes do GNOME e do Tilix..."
-    dconf_load /org/gnome/shell/extensions/ config/extensions.dconf
-    dconf_load /com/gexperts/Tilix/ config/tilix.dconf
+    while read -r dpath dfile; do
+        [ -n "$dpath" ] || continue
+        dconf_load "$dpath" "config/$dfile"
+    done < <(read_list config/dconf-map.txt)
 
     if [ -s config/enabled-extensions.txt ]; then
         run gsettings set org.gnome.shell enabled-extensions "$(cat config/enabled-extensions.txt)"
@@ -449,6 +453,19 @@ if $SET_ZSH; then
     run chsh -s "$(command -v zsh || echo /usr/bin/zsh)"
 else
     info "Shell padrao mantido (use --zsh-padrao para trocar para zsh)."
+fi
+
+# ---------- extensoes do VS Code ----------
+if [ -f packages/vscode-extensions.txt ] && command -v code >/dev/null 2>&1; then
+    info "Instalando extensoes do VS Code..."
+    INSTALADAS="$(code --list-extensions 2>/dev/null || true)"
+    while IFS= read -r ext; do
+        [ -n "$ext" ] || continue
+        if grep -qixF "$ext" <<<"$INSTALADAS"; then
+            continue
+        fi
+        run code --install-extension "$ext"
+    done < <(read_list packages/vscode-extensions.txt)
 fi
 
 # ---------- fim ----------

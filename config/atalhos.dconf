@@ -1,0 +1,7 @@
+[/]
+custom-keybindings=['/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/tilix/']
+
+[custom-keybindings/tilix]
+binding='<Control>t'
+command='tilix'
+name='Tilix'

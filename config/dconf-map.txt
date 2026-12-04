@@ -1,0 +1,7 @@
+/org/gnome/shell/extensions/ extensions.dconf
+/com/gexperts/Tilix/ tilix.dconf
+/org/gnome/desktop/interface/ interface.dconf
+/org/gnome/desktop/wm/preferences/ wm-preferences.dconf
+/org/gnome/desktop/app-folders/ app-folders.dconf
+/org/gnome/shell/ app-picker.dconf
+/org/gnome/settings-daemon/plugins/media-keys/ atalhos.dconf
