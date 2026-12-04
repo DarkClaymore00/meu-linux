@@ -1,0 +1,9 @@
+logs/
+*.log
+*.bak
+.env
+id_*
+*.pem
+*.key
+packages/*raw.txt
+packages/repos-extras.txt

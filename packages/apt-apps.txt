@@ -1,0 +1,52 @@
+# Terminal e visual
+zsh
+tilix
+fastfetch
+tealdeer
+fonts-firacode
+fonts-noto-color-emoji
+jp2a
+sl
+
+# Ferramentas
+git
+curl
+wget
+pass
+nmap
+wireshark
+traceroute
+rsync
+zenity
+netcat-traditional
+inetutils-telnet
+
+# GNOME
+flatpak
+gnome-software-plugin-flatpak
+gnome-tweaks
+gnome-shell-extension-manager
+gnome-shell-extension-appindicator
+gnome-shell-extension-dashtodock
+gnome-shell-extension-tiling-assistant
+dconf-editor
+
+# aplicativos
+flameshot
+obs-studio
+shotcut
+timeshift
+gufw
+ufw
+libreoffice-writer
+libreoffice-calc
+libreoffice-impress
+libreoffice-gnome
+libreoffice-gtk3
+
+# incertos, descimente o que quer adicionar
+# blueman
+# shotwell
+# seahorse
+# simple-scan
+# gdown

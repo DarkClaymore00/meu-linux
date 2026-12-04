@@ -1,0 +1,13 @@
+# Histórico
+HISTFILE=~/.zsh_history
+HISTSIZE=5000
+SAVEHIST=5000
+
+# Autocompletar
+autoload -Uz compinit && compinit
+
+# Visual
+fastfetch
+source ~/.zsh_prompt
+
+export PATH=$PATH:/usr/games

@@ -1,0 +1,19 @@
+[/]
+enable-transparency=true
+prompt-on-delete-profile=true
+warn-vte-config-issue=false
+window-style='normal'
+
+[profiles]
+list=['2b7c4080-0ddd-46c5-8f23-563fd3ba789d']
+
+[profiles/2b7c4080-0ddd-46c5-8f23-563fd3ba789d]
+background-color='#282A36'
+background-transparency-percent=50
+default-size-columns=90
+draw-margin=100
+foreground-color='#F8F8F2'
+palette=['#21222C', '#FF5555', '#50FA7B', '#F1FA8C', '#BD93F9', '#FF79C6', '#8BE9FD', '#F8F8F2', '#6272A4', '#FF6E6E', '#69FF94', '#FFFFA5', '#D6ACFF', '#FF92DF', '#A4FFFF', '#FFFFFF']
+terminal-bell='sound'
+use-theme-colors=false
+visible-name='Padrão'

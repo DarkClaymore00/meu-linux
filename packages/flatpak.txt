@@ -1,0 +1,5 @@
+app.zen_browser.zen
+com.valvesoftware.Steam
+io.github.jeffshee.Hidamari
+io.github.realmazharhussain.GdmSettings
+io.missioncenter.MissionCenter
