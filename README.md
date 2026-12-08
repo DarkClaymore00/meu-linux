@@ -4,6 +4,8 @@ Setup de **Debian 13 (trixie) com GNOME** que dá para reproduzir em outra máqu
 
 O script lê as informações da própria máquina (usuário, pasta pessoal, CPU, rede, hardware) e não traz nada fixo no código. O nome do computador nunca é alterado.
 
+> **Créditos:** este projeto parte do [script-installation](https://github.com/rodrigodinizedubr/script-installation), de @rodrigodinizedubr (meu professor). Eu instalei o meu Debian com ele e depois o personalizei e fiz alterações. Veja a seção "Créditos e licença" no fim.
+
 > **Status:** testado no Debian 13 com GNOME, em modo de teste (`--dry-run`) e rodando como um segundo usuário na mesma máquina. A instalação do zero numa máquina limpa **ainda não foi validada**. Rode sempre o `--dry-run` primeiro e, se puder, teste numa máquina virtual.
 
 ## Antes de começar
@@ -153,6 +155,20 @@ O projeto nunca copia senhas, chaves SSH, tokens, dados de navegador, contas onl
 
 ## Créditos e licença
 
-A ideia de automatizar a instalação do Debian em módulos, com modo de teste e relatório, foi inspirada no projeto [script-installation](https://github.com/rodrigodinizedubr/script-installation), de @rodrigodinizedubr. Este repositório é um projeto de aprendizado, escrito separadamente, e vem sem garantia.
+**Este projeto parte do [script-installation](https://github.com/rodrigodinizedubr/script-installation), de @rodrigodinizedubr (meu professor).** Eu instalei o meu Debian com esse projeto, que foi feito para máquina virtual, e depois o personalizei e fiz alterações. Este repositório registra o resultado.
 
-Licença MIT. Veja o arquivo `LICENSE`.
+**Do projeto original vieram:**
+
+- a ideia de automatizar a instalação em módulos, com modo de teste e relatório;
+- o ponto de partida do setup visual e dos aplicativos: a configuração do Dash to Dock (os valores são os dele), a base do perfil do Tilix e vários dos aplicativos que ele instala.
+
+**O que eu alterei e acrescentei:**
+
+- adaptei para uma máquina real: Guest Additions desligado e rede mantida pelo NetworkManager, em vez de reescrever a configuração de rede;
+- tema Dracula e modo escuro, pastas e ordem da tela de aplicativos, atalho do Tilix, extensões Vitals e Unlock Dialog Background;
+- um instalador que lê o usuário, a pasta pessoal, a CPU e o hardware da própria máquina em vez de valores fixos, com modo de teste, backup das configurações e repositórios oficiais opcionais;
+- um `export.sh` que fotografa o sistema e filtra dados pessoais.
+
+Os scripts `install.sh` e `export.sh` e as listas deste repositório não copiam o código do projeto original. O repositório dele não declara licença, então nenhum código dele está incluído aqui.
+
+Este repositório é um projeto de aprendizado e vem sem garantia. A licença MIT vale apenas para o conteúdo deste repositório. Veja o arquivo `LICENSE`.

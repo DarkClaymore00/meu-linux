@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Creditos: setup inspirado no projeto script-installation de @rodrigodinizedubr (https://github.com/rodrigodinizedubr/script-installation)
 # export.sh - fotografa as configuracoes desta maquina para dentro do projeto
 set -euo pipefail
 

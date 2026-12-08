@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Creditos: setup inspirado no projeto script-installation de @rodrigodinizedubr (https://github.com/rodrigodinizedubr/script-installation)
 # install.sh - instala apps e aplica as configuracoes deste projeto.
 # Rode como USUARIO COMUM (nao use sudo na frente). O script pede a senha
 # quando precisar. Use --dry-run para ver o que ele faria sem alterar nada.
