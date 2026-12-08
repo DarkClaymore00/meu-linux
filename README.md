@@ -160,12 +160,12 @@ O projeto nunca copia senhas, chaves SSH, tokens, dados de navegador, contas onl
 **Do projeto original vieram:**
 
 - a ideia de automatizar a instalação em módulos, com modo de teste e relatório;
-- o ponto de partida do setup visual e dos aplicativos: a configuração do Dash to Dock (os valores são os dele), a base do perfil do Tilix e vários dos aplicativos que ele instala.
+- o ponto de partida do setup visual e dos aplicativos: a configuração do Dash to Dock (os valores são os dele), o tema Dracula e a transparência do Tilix, a extensão Dracula do VS Code e vários dos aplicativos que ele instala.
 
 **O que eu alterei e acrescentei:**
 
 - adaptei para uma máquina real: Guest Additions desligado e rede mantida pelo NetworkManager, em vez de reescrever a configuração de rede;
-- tema Dracula e modo escuro, pastas e ordem da tela de aplicativos, atalho do Tilix, extensões Vitals e Unlock Dialog Background;
+- modo escuro, pastas e ordem da tela de aplicativos, atalho do Tilix, extensões Vitals e Unlock Dialog Background;
 - um instalador que lê o usuário, a pasta pessoal, a CPU e o hardware da própria máquina em vez de valores fixos, com modo de teste, backup das configurações e repositórios oficiais opcionais;
 - um `export.sh` que fotografa o sistema e filtra dados pessoais.
 
